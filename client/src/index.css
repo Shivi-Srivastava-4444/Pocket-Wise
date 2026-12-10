@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "DM Sans", system-ui, sans-serif;
+  color: #20352D;
+  background: #FAF8F1;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, a, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled), a { cursor: pointer; }
+:focus-visible { outline: 3px solid #E49A35; outline-offset: 3px; }
+
+.dashboard-theme--parent {
+  --dashboard-bg: #F7F7F0;
+  --dashboard-ink: #193B32;
+  --dashboard-muted: #7B8982;
+  --dashboard-primary: #286653;
+}
+.dashboard-theme--child {
+  --dashboard-bg: #F5F5F2;
+  --dashboard-ink: #202020;
+  --dashboard-muted: #666666;
+  --dashboard-primary: #F28C28;
+}
+.dashboard-theme--child h1,
+.dashboard-theme--child h2,
+.dashboard-theme--child h3 {
+  color: #202020;
+}
+.dashboard-theme--child a,
+.dashboard-theme--parent a,
+.dashboard-theme--child button,
+.dashboard-theme--parent button {
+  transition-property: color, background-color, border-color, box-shadow, transform;
+  transition-duration: 160ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
